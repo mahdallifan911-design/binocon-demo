@@ -167,6 +167,9 @@
   <body>
     <div id="root"></div>
 
+    <!-- Data katalog sesuai toko Tokopedia BINOCON INDUSTRIES -->
+    <script src="./produk-tokopedia.js"></script>
+
     <script type="text/babel">
       const { useState, useEffect, useMemo, useRef } = React;
 
@@ -183,7 +186,7 @@
       const SHOW_NAVBAR_BRAND_TEXT = true;
       const HERO_BG_IMAGE_SRC = "./GAMBAR/01 Profile Picture.png";
 
-      const INITIAL_TAGS = ["Paving Block", "Buis & U-Ditch", "Kanstin & Grassblock", "Roster & Material"];
+      const INITIAL_TAGS = window.BINOCON_KATALOG.tags;
 
       const INDONESIA_PROVINCES = [
         "Jawa Barat",
@@ -206,143 +209,12 @@
         "Sulawesi Utara",
       ];
 
-      const INITIAL_PRODUCTS = [
-        {
-          id: "PRD-001",
-          name: "Paving Block Bata K-250+",
-          category: "Paving Block",
-          badgeLabel: "Terlaris",
-          price: 92000,
-          unit: "m²",
-          stock: "Tersedia",
-          spec: "Press Hidrolik 10,5 x 21 x 6 cm • Mutu Beton K-250+",
-          description: "Paving block model bata standar dengan sistem press hidrolik berkekuatan tekan K-250+. Cocok untuk halaman rumah, area parkir, jalan lingkungan, dan kawasan komersial.",
-          variants: ["Tebal 6cm Abu", "Tebal 8cm Abu", "Tebal 6cm Merah"],
-          imageType: "paving-bata",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-002",
-          name: "Paving Block Cacing Press Hidrolik",
-          category: "Paving Block",
-          badgeLabel: "",
-          price: 82000,
-          unit: "m²",
-          stock: "Tersedia",
-          spec: "Ukuran 11,2 x 22,5 cm • Mutu K-250 s/d K-300",
-          description: "Paving block tipe cacing (zig-zag) dengan daya kunci antar blok yang sangat kuat sehingga tidak mudah bergeser saat dilalui kendaraan berat.",
-          variants: ["6cm Abu", "6cm Merah", "8cm Abu", "8cm Merah"],
-          imageType: "paving-cacing",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-003",
-          name: "Paving Block 8 Lubang 6cm",
-          category: "Paving Block",
-          badgeLabel: "",
-          price: 17500,
-          unit: "pcs",
-          stock: "Tersedia",
-          spec: "Ukuran 45 x 30 x 6 cm • Mutu K-250 s/d K-300",
-          description: "Paving block berlubang 8 untuk resapan air optimal di area parkir terbuka, taman, dan bahu jalan.",
-          variants: ["6cm Abu"],
-          imageType: "paving-lubang",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-004",
-          name: "Grass Block Beton 5 Lubang 8cm",
-          category: "Kanstin & Grassblock",
-          badgeLabel: "",
-          price: 18500,
-          unit: "pcs",
-          stock: "Tersedia",
-          spec: "Ukuran 40 x 40 x 8 cm • Mutu K-250 s/d K-300",
-          description: "Grass block beton tebal 8 cm dengan 5 rongga tanam rumput. Memberikan tampilan hijau alami sekaligus daya dukung beban kendaraan.",
-          variants: ["8cm Abu (5 Lubang)"],
-          imageType: "grassblock",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-005",
-          name: "Buis Beton Full Lingkaran K-250",
-          category: "Buis & U-Ditch",
-          badgeLabel: "",
-          price: 255000,
-          unit: "pcs",
-          stock: "Tersedia",
-          spec: "Rangka Besi Bertulang • Mutu Beton K-250",
-          description: "Gorong-gorong buis beton full lingkaran dengan rangka besi bertulang untuk saluran drainase, sumur resapan, dan gorong-gorong jalan.",
-          variants: ["40x100cm (Tebal 4cm)", "80x50cm (Tebal 8cm)"],
-          imageType: "buis",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-006",
-          name: "U-Ditch Beton Rangka Besi K-300",
-          category: "Buis & U-Ditch",
-          badgeLabel: "Mutu K-300",
-          price: 340000,
-          unit: "pcs",
-          stock: "Tersedia",
-          spec: "Ukuran 40 x 60 x 100 cm • Mutu Beton K-300",
-          description: "Saluran drainase U-Ditch precast bertulang besi mutu K-300. Pemasangan cepat, presisi tinggi, dan tahan terhadap tekanan tanah samping.",
-          variants: ["40x60x100cm (Tanpa Tutup)", "40x60x100cm + Cover"],
-          imageType: "uditch",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-007",
-          name: "Kanstin A1 K-250++",
-          category: "Kanstin & Grassblock",
-          badgeLabel: "",
-          price: 44000,
-          unit: "pcs",
-          stock: "Tersedia",
-          spec: "Ukuran 27 x 60 x 15 cm • Mutu Beton K-250++",
-          description: "Pembatas jalan dan trotoar (kanstin) tipe A1 yang kokoh untuk mengunci susunan paving block serta mempertegas batas jalur kendaraan.",
-          variants: ["27x60x15cm Abu"],
-          imageType: "kanstin",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-008",
-          name: "Roster Jalusi Besar",
-          category: "Roster & Material",
-          badgeLabel: "",
-          price: 15000,
-          unit: "pcs",
-          stock: "Tersedia",
-          spec: "Ukuran 20 x 40 cm • Finishing Halus",
-          description: "Roster beton model jalusi ukuran besar untuk sirkulasi udara dan pencahayaan alami pada fasad bangunan, pagar, maupun dinding partisi.",
-          variants: ["20x40cm Abu", "20x40cm Putih Semen"],
-          imageType: "roster",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-        {
-          id: "PRD-009",
-          name: "Pasir Abu Batu",
-          category: "Roster & Material",
-          badgeLabel: "",
-          price: 1700000,
-          unit: "truk",
-          stock: "Tersedia",
-          spec: "Material Dasar Paving & Cor • Pengiriman Armada Dump",
-          description: "Pasir abu batu berkualitas untuk alas pemasangan paving block, campuran beton, dan pekerjaan konstruksi sipil lainnya.",
-          variants: ["6,5 Kubik", "14 Kubik"],
-          imageType: "pasir",
-          customImage: null,
-          tokopediaUrl: TOKOPEDIA_STORE_URL,
-        },
-      ];
+      const INITIAL_PRODUCTS = window.BINOCON_KATALOG.products;
+
+      // Harga mengikuti varian yang dipilih; varian tanpa harga khusus memakai harga dasar.
+      const getVariantPrice = (product, variant) => (product.variantPrices && product.variantPrices[variant]) || product.price;
+      const getMinOrder = (product) => product.minOrder || 1;
+      const getPhotos = (product) => (product.images && product.images.length > 0 ? product.images : [product.customImage]);
 
       const INITIAL_ORDERS = [
         {
@@ -374,7 +246,7 @@
        */
       const ConcreteIllustration = ({ type, customImage, alt }) => {
         if (customImage) {
-          return <img src={customImage} alt={alt} className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />;
+          return <img src={customImage} alt={alt} loading="lazy" className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />;
         }
 
         const renderShape = () => {
@@ -778,11 +650,13 @@
         const [detailProduct, setDetailProduct] = useState(null);
         const [detailVariant, setDetailVariant] = useState("");
         const [detailQty, setDetailQty] = useState(1);
+        const [detailPhoto, setDetailPhoto] = useState(0);
 
         const handleOpenProductDetail = (product) => {
           setDetailProduct(product);
           setDetailVariant(product.variants[0] || "Standar");
-          setDetailQty(1);
+          setDetailQty(getMinOrder(product));
+          setDetailPhoto(0);
           setActiveView("product-detail");
           setActiveNavTab("produk");
           scrollToPageTop(true);
@@ -908,7 +782,7 @@
         const cartCount = useMemo(() => cart.reduce((acc, item) => acc + item.qty, 0), [cart]);
         const cartTotalPrice = useMemo(() => cart.reduce((acc, item) => acc + item.price * item.qty, 0), [cart]);
 
-        const handleAddToCart = (product, variant, qty = 1) => {
+        const handleAddToCart = (product, variant, qty = getMinOrder(product)) => {
           if (product.stock !== "Tersedia") return;
           const chosenVariant = variant || product.variants[0] || "Standar";
           setCart((prev) => {
@@ -922,7 +796,8 @@
                 id: product.id,
                 name: product.name,
                 variant: chosenVariant,
-                price: product.price,
+                price: getVariantPrice(product, chosenVariant),
+                minOrder: getMinOrder(product),
                 unit: product.unit,
                 imageType: product.imageType,
                 customImage: product.customImage,
@@ -935,7 +810,8 @@
         };
 
         const handleUpdateCartQty = (idx, delta) => {
-          setCart((prev) => prev.map((item, i) => (i === idx ? { ...item, qty: item.qty + delta } : item)).filter((item) => item.qty > 0));
+          // Turun di bawah minimal pembelian berarti produk dikeluarkan dari keranjang.
+          setCart((prev) => prev.map((item, i) => (i === idx ? { ...item, qty: item.qty + delta } : item)).filter((item) => item.qty >= (item.minOrder || 1)));
         };
 
         const handleRemoveCartItem = (idx) => {
@@ -1145,6 +1021,8 @@
                       variants: finalVariants,
                       imageType: newProdImageType,
                       customImage: newProdImagePreview,
+                      images: newProdImagePreview === p.customImage ? p.images : [newProdImagePreview],
+                      variantPrices: Number(newProdPrice) === p.price ? p.variantPrices : null,
                     }
                   : p,
               ),
@@ -1341,21 +1219,14 @@
                     </h1>
 
                     <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.16em] text-[#e4e4e7]">
-                      <button type="button" onClick={() => handleQuickCategorySelect("Paving Block")} className="hover:text-[#fec841] transition-colors cursor-pointer">
-                        Paving Block
-                      </button>
-                      <SparkStarIcon className="w-3 h-3 text-[#fec841]" />
-                      <button type="button" onClick={() => handleQuickCategorySelect("Buis & U-Ditch")} className="hover:text-[#fec841] transition-colors cursor-pointer">
-                        Buis &amp; U-Ditch
-                      </button>
-                      <SparkStarIcon className="w-3 h-3 text-[#fec841]" />
-                      <button type="button" onClick={() => handleQuickCategorySelect("Kanstin & Grassblock")} className="hover:text-[#fec841] transition-colors cursor-pointer">
-                        Kanstin &amp; Grassblock
-                      </button>
-                      <SparkStarIcon className="w-3 h-3 text-[#fec841]" />
-                      <button type="button" onClick={() => handleQuickCategorySelect("Roster & Material")} className="hover:text-[#fec841] transition-colors cursor-pointer">
-                        Roster &amp; Material
-                      </button>
+                      {INITIAL_TAGS.map((tag, idx) => (
+                        <React.Fragment key={tag}>
+                          {idx > 0 && <SparkStarIcon className="w-3 h-3 text-[#fec841]" />}
+                          <button type="button" onClick={() => handleQuickCategorySelect(tag)} className="hover:text-[#fec841] transition-colors cursor-pointer">
+                            {tag}
+                          </button>
+                        </React.Fragment>
+                      ))}
                     </div>
 
                     <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -1438,14 +1309,14 @@
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                           <div className="lg:col-span-5 space-y-4">
                             <span className="inline-block px-3 py-1 bg-[#363435] text-[#fec841] text-xs font-display font-bold uppercase tracking-[0.2em]">Produk Unggulan!</span>
-                            <h2 onClick={() => handleOpenProductDetail(products[0])} className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#363435] leading-tight cursor-pointer hover:underline">
+                            <h2 onClick={() => handleOpenProductDetail(products[0])} className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#363435] leading-tight cursor-pointer hover:underline">
                               {products[0].name}
                             </h2>
-                            <p className="text-sm sm:text-base text-[#363435]/90 font-medium leading-relaxed">{products[0].description}</p>
+                            <p className="text-sm sm:text-base text-[#363435]/90 font-medium leading-relaxed">{products[0].spec}</p>
                             <div className="flex flex-wrap items-center gap-3 pt-2">
                               <button
                                 type="button"
-                                onClick={() => handleAddToCart(products[0], products[0].variants[0], 1)}
+                                onClick={() => handleAddToCart(products[0], products[0].variants[0])}
                                 className="px-5 py-2.5 bg-[#363435] hover:bg-black text-[#fec841] font-display font-bold text-xs uppercase tracking-wider rounded-sm transition-colors cursor-pointer"
                               >
                                 + Pesan Sekarang
@@ -1551,10 +1422,10 @@
                                   <span className="px-2.5 py-1 bg-[#363435] text-[#fec841] text-[10px] font-display font-bold uppercase tracking-wider truncate max-w-[60%]">{product.badgeLabel || product.category}</span>
                                 </div>
 
-                                <div onClick={() => handleOpenProductDetail(product)} className="relative mx-4 h-52 sm:h-56 overflow-hidden border-4 border-[#363435] bg-[#2a2829] cursor-pointer">
+                                <div onClick={() => handleOpenProductDetail(product)} className="relative mx-4 aspect-square overflow-hidden border-4 border-[#363435] bg-[#2a2829] cursor-pointer">
                                   <ConcreteIllustration type={product.imageType} customImage={product.customImage} alt={product.name} />
-                                  <span className="absolute top-2.5 left-0 px-3 py-1 bg-[#363435] text-[#fec841] text-[11px] font-display font-bold uppercase tracking-wider">PER {product.unit}</span>
-                                  <span className={`absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${isAvailable ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}`}>{product.stock}</span>
+                                  {!product.customImage && <span className="absolute top-2.5 left-0 px-3 py-1 bg-[#363435] text-[#fec841] text-[11px] font-display font-bold uppercase tracking-wider">PER {product.unit}</span>}
+                                  {(!product.customImage || !isAvailable) && <span className={`absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${isAvailable ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}`}>{product.stock}</span>}
                                 </div>
 
                                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
@@ -1591,7 +1462,7 @@
                                       <button
                                         type="button"
                                         disabled={!isAvailable}
-                                        onClick={() => handleAddToCart(product, product.variants[0], 1)}
+                                        onClick={() => handleAddToCart(product, product.variants[0])}
                                         className="py-2.5 px-3 bg-[#363435] hover:bg-black disabled:bg-[#52525b] disabled:text-[#a1a1aa] text-[#fec841] text-xs font-display font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:cursor-not-allowed"
                                       >
                                         {isAvailable ? "+ Keranjang" : "Habis"}
@@ -1642,34 +1513,42 @@
                 <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
                   <div className="bg-[#ffffff] border-2 border-[#363435] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                     <div className="lg:col-span-6 space-y-4">
-                      <div className="relative h-72 sm:h-96 lg:h-[460px] rounded-xl overflow-hidden border-4 border-[#363435] bg-[#2a2829] group">
-                        <ConcreteIllustration type={detailProduct.imageType} customImage={detailProduct.customImage} alt={detailProduct.name} />
-                        <span className="absolute top-3.5 left-0 px-3.5 py-1.5 bg-[#363435] text-[#fec841] text-xs font-display font-bold uppercase tracking-wider">SATUAN: PER {detailProduct.unit}</span>
-                        <span className={`absolute top-3.5 right-3.5 px-3 py-1 text-xs font-bold uppercase tracking-wider ${detailProduct.stock === "Tersedia" ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}`}>
+                      <div className="relative aspect-square rounded-xl overflow-hidden border-4 border-[#363435] bg-[#2a2829] group">
+                        <ConcreteIllustration type={detailProduct.imageType} customImage={getPhotos(detailProduct)[detailPhoto]} alt={detailProduct.name} />
+                        {(!detailProduct.customImage || detailProduct.stock !== "Tersedia") && (<span className={`absolute top-3.5 right-3.5 px-3 py-1 text-xs font-bold uppercase tracking-wider ${detailProduct.stock === "Tersedia" ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}`}>
                           {detailProduct.stock}
-                        </span>
+                        </span>)}
                       </div>
 
-                      <div className="flex items-center gap-3">
-                        <div className="w-20 h-20 rounded-lg overflow-hidden border-2 border-[#363435] bg-[#2a2829] shrink-0">
-                          <ConcreteIllustration type={detailProduct.imageType} customImage={detailProduct.customImage} alt={detailProduct.name} />
-                        </div>
-                        <p className="text-xs text-[#666666] leading-relaxed">
-                          Foto dan ilustrasi standar produksi <strong>BINOCON INDUSTRIES</strong>. Hubungi admin via WhatsApp jika membutuhkan dokumentasi stok aktual di pabrik.
-                        </p>
+                      <div className="flex flex-wrap gap-2.5">
+                        {getPhotos(detailProduct).map((photo, idx) => (
+                          <button
+                            key={photo || idx}
+                            type="button"
+                            onClick={() => setDetailPhoto(idx)}
+                            aria-label={`Lihat foto ${idx + 1}`}
+                            className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 bg-[#2a2829] shrink-0 cursor-pointer ${idx === detailPhoto ? "border-[#363435] ring-2 ring-[#fec841]" : "border-[#d4d4d8] hover:border-[#363435]"}`}
+                          >
+                            <ConcreteIllustration type={detailProduct.imageType} customImage={photo} alt={`${detailProduct.name} foto ${idx + 1}`} />
+                          </button>
+                        ))}
                       </div>
+                      <p className="text-xs text-[#666666] leading-relaxed">
+                        Hubungi admin via WhatsApp jika membutuhkan dokumentasi stok aktual di pabrik.
+                      </p>
                     </div>
 
                     <div className="lg:col-span-6 space-y-6">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="px-3 py-1 bg-[#fec841] text-[#363435] border border-[#363435] text-xs font-display font-bold uppercase tracking-wider">{detailProduct.category}</span>
                         <span className="text-xs font-bold uppercase tracking-wider text-[#666666]">SKU: {detailProduct.id}</span>
+                        <span className={`text-xs font-bold uppercase tracking-wider ${detailProduct.stock === "Tersedia" ? "text-emerald-700" : "text-rose-700"}`}>{detailProduct.stock}</span>
                       </div>
 
                       <div className="border-b border-[#e4e4e7] pb-5">
                         <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#363435] leading-tight">{detailProduct.name}</h1>
                         <div className="mt-3 flex items-baseline gap-2">
-                          <span className="font-display text-3xl sm:text-4xl font-bold text-[#363435]">{formatRupiah(detailProduct.price)}</span>
+                          <span className="font-display text-3xl sm:text-4xl font-bold text-[#363435]">{formatRupiah(getVariantPrice(detailProduct, detailVariant))}</span>
                           <span className="text-sm font-semibold text-[#666666]">/ {detailProduct.unit}</span>
                         </div>
                       </div>
@@ -1679,7 +1558,7 @@
                           <span className="text-[10px] font-display font-bold uppercase tracking-widest text-[#fec841] block mb-1">Spesifikasi Teknis</span>
                           <p className="text-xs sm:text-sm font-medium">{detailProduct.spec}</p>
                         </div>
-                        <p className="text-sm text-[#363435]/90 leading-relaxed">{detailProduct.description}</p>
+                        <p className="text-sm text-[#363435]/90 leading-relaxed whitespace-pre-line">{detailProduct.description}</p>
                       </div>
 
                       <div className="pt-2">
@@ -1703,9 +1582,12 @@
                       </div>
 
                       <div className="pt-4 border-t border-[#e4e4e7] space-y-3">
+                        {getMinOrder(detailProduct) > 1 && (
+                          <p className="text-xs font-semibold text-[#666666]">Minimal pembelian {getMinOrder(detailProduct)} {detailProduct.unit}</p>
+                        )}
                         <div className="flex flex-wrap items-center gap-3">
                           <div className="flex items-center border-2 border-[#363435] bg-[#f4f4f5] rounded-sm">
-                            <button type="button" onClick={() => setDetailQty((q) => Math.max(1, q - 1))} className="px-4 py-3 text-sm font-bold text-[#363435] hover:bg-[#e4e4e7] cursor-pointer">
+                            <button type="button" onClick={() => setDetailQty((q) => Math.max(getMinOrder(detailProduct), q - 1))} className="px-4 py-3 text-sm font-bold text-[#363435] hover:bg-[#e4e4e7] cursor-pointer">
                               -
                             </button>
                             <span className="px-5 py-3 text-sm font-display font-bold text-[#363435] tabular-nums">{detailQty}</span>
@@ -2718,7 +2600,7 @@
                               <span className="px-2.5 py-1 bg-[#363435] text-[#fec841] text-[10px] font-display font-bold uppercase tracking-wider truncate max-w-[60%]">{newProdBadge.trim() || newProdCat || "PAVING BLOCK"}</span>
                             </div>
 
-                            <div className="relative mx-4 h-52 sm:h-56 overflow-hidden border-4 border-[#363435] bg-[#2a2829]">
+                            <div className="relative mx-4 aspect-square overflow-hidden border-4 border-[#363435] bg-[#2a2829]">
                               <ConcreteIllustration type={newProdImageType} customImage={newProdImagePreview} alt={newProdName || "Pratinjau Produk"} />
                               <span className="absolute top-2.5 left-0 px-3 py-1 bg-[#363435] text-[#fec841] text-[11px] font-display font-bold uppercase tracking-wider">PER {newProdUnit || "m²"}</span>
                               <span className={`absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${newProdStock === "Tersedia" ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}`}>
